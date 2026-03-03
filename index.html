@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crossplay Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    .yes { color: #4CAF50; }
+    .no { color: #f44336; }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Crossplay Checker</h2>
+  <input type="text" id="gameInput" placeholder="Enter game name">
+  <button onclick="checkGame()">Check</button>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+let crossplayData = {};
+
+fetch("games.json")
+  .then(res => res.json())
+  .then(data => crossplayData = data);
+
+function checkGame() {
+  const input = document.getElementById("gameInput").value.toLowerCase().trim();
+  const resultDiv = document.getElementById("result");
+
+  if (crossplayData[input]) {
+    const game = crossplayData[input];
+
+    resultDiv.innerHTML = `
+      <div class="${game.crossplay ? 'yes' : 'no'}">
+        ${game.crossplay ? 'YES' : 'NO'}
+      </div>
+      <div>${game.platforms.join(", ")}</div>
+    `;
+  } else {
+    resultDiv.innerHTML = "No data found";
+  }
+}
+</script>
+
+</body>
+</html>

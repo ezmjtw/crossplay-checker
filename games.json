@@ -1,0 +1,14 @@
+{
+  "fortnite": {
+    "crossplay": true,
+    "platforms": ["PC", "PlayStation", "Xbox", "Switch", "Mobile"]
+  },
+  "apex legends": {
+    "crossplay": true,
+    "platforms": ["PC", "PlayStation", "Xbox", "Switch"]
+  },
+  "gta v": {
+    "crossplay": false,
+    "platforms": ["PC", "PlayStation", "Xbox"]
+  }
+}
